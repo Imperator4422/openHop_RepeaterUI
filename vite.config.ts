@@ -68,7 +68,7 @@ export default defineConfig(async ({ command, mode }) => {
               commit: git('rev-parse', 'HEAD'),
               ...(dirty ? { dirty: true } : {}),
               package_lock_sha256: digest(join(sourceDirectory, 'package-lock.json')),
-              repository: 'https://github.com/openhop-dev/openHop_RepeaterUI',
+              repository: 'https://github.com/Imperator4422/openHop_RepeaterUI',
             },
           }
           writeFileSync(join(outputDirectory, 'frontend-build.json'), JSON.stringify(manifest, null, 2) + '\n')
