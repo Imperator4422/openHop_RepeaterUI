@@ -30,6 +30,18 @@ export default defineConfig(async ({ command, mode }) => {
           outputDirectory = resolve(config.root, config.build.outDir)
         },
         buildStart() { outputWritten = false },
+        generateBundle() {
+          for (const [family, packageName] of [
+            ['inter', '@fontsource-variable/inter'],
+            ['michroma', '@fontsource/michroma'],
+          ]) {
+            this.emitFile({
+              type: 'asset',
+              fileName: `assets/${family}-LICENSE.txt`,
+              source: readFileSync(fileURLToPath(import.meta.resolve(`${packageName}/LICENSE`))),
+            })
+          }
+        },
         writeBundle() { outputWritten = true },
         closeBundle(error?: unknown) {
           if (error || !outputWritten) return

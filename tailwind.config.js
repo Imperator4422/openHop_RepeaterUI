@@ -83,7 +83,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'Roboto', 'Helvetica', 'sans-serif'],
+        sans: ['Inter Variable', '-apple-system', 'Roboto', 'Helvetica', 'sans-serif'],
         heading: ['Michroma', 'sans-serif'],
       },
       fontSize: {

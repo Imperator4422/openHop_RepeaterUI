@@ -63,6 +63,26 @@ it('keeps unrelated production assets unchanged after a Configuration edit', () 
 
   try {
     const before = compile('before');
+    const textAssets = [...before.entries()]
+      .filter(([path]) => /\.(html|css|js)$/.test(path))
+      .map(([, content]) => Buffer.from(content, 'base64').toString('utf8'))
+      .join('\n');
+    expect(textAssets).not.toMatch(/fonts\.(googleapis|gstatic)\.com|unpkg\.com\/leaflet/);
+    const fontFaces = [...textAssets.matchAll(/@font-face\s*\{[^}]*\}/g)].map(match => match[0]);
+    expect(before.has('assets/inter-LICENSE.txt')).toBe(true);
+    expect(before.has('assets/michroma-LICENSE.txt')).toBe(true);
+    for (const family of ['Inter Variable', 'Michroma']) {
+      const faces = fontFaces.filter(face => face.includes(`font-family:${family}`));
+      expect(faces.length, `Missing ${family} font faces`).toBeGreaterThan(0);
+      for (const face of faces) {
+        const urls = [...face.matchAll(/url\(["']?([^)"']+)["']?\)/g)].map(match => match[1]);
+        expect(urls.length).toBeGreaterThan(0);
+        for (const url of urls) {
+          expect(url).toMatch(/^\/assets\/.+\.woff2?$/);
+          expect(before.has(url.slice(1)), `Missing font asset: ${url}`).toBe(true);
+        }
+      }
+    }
     expect(compile('identical')).toEqual(before);
 
     // A failed build must not relabel output left by a previous source revision.
