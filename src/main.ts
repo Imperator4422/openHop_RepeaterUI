@@ -1,3 +1,5 @@
+import '@fontsource-variable/inter';
+import '@fontsource/michroma';
 import './assets/main.css';
 
 import { createApp } from 'vue';
