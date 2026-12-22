@@ -55,6 +55,7 @@ it('keeps unrelated production assets unchanged after a Configuration edit', () 
       path, createHash('sha256').update(Buffer.from(content, 'base64')).digest('hex'),
     ])));
     expect(manifest.source.commit).toBe(execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim());
+    expect(manifest.source.repository).toBe('https://github.com/Imperator4422/openHop_RepeaterUI');
     expect(manifest.source.dirty ?? false).toBe(execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim() !== '');
     // The provenance must change with the asset checksums; compare chunks separately.
     files.delete('frontend-build.json');
