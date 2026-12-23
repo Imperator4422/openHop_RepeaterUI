@@ -699,6 +699,7 @@
   },
   "map": {
     "loading": "Position der Basisstation wird geladen…",
+    "basemapUnavailable": "Karte nicht verfügbar. Kartenserver und Browserverbindung prüfen.",
     "noCoordinates": "Keine gültigen Koordinaten verfügbar",
     "configureLocation": "Konfigurieren Sie die Position der Basisstation, um die Karte anzuzeigen",
     "nodeTypes": "Knotentypen",

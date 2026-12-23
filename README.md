@@ -30,14 +30,39 @@ For language files and the current translation coverage, see
 
 ## Maps — no account or API key required
 
-All maps (Neighbors, neighbor details, and the location picker) use the same theme-aware basemap:
+All maps (Neighbors, neighbor details, and the location picker) use the same theme-aware basemap.
+To use custom MapLibre styles, set both style URLs in the repeater's
+`config.yaml` and restart the repeater, for example:
+
+```yaml
+web:
+  map_style_dark_url: "https://maps.example.test/styles/your-dark-style.json"
+  map_style_light_url: "https://maps.example.test/styles/your-light-style.json"
+```
+
+Both values must be valid HTTP(S) URLs to MapLibre style JSON documents.
+Browsers must be able to reach them, and the style endpoints and referenced
+resources must allow cross-origin requests. An HTTPS dashboard requires HTTPS
+styles. If either URL is missing or invalid, or a configured style cannot be
+loaded, the map shows an error instead of contacting a public map provider.
+The supplied URLs are used as-is; configure the styles and their sources on
+your map service.
+
+When both URLs are empty, the existing public basemaps are used:
 
 - **Dark:** [OpenFreeMap Dark](https://tiles.openfreemap.org/styles/dark), rendered by MapLibre GL through the Leaflet bridge.
 - **Light:** [OpenStreetMap standard raster tiles](https://tile.openstreetmap.org/{z}/{x}/{y}.png), rendered directly by Leaflet.
 
-Markers, links, clustering and location selection remain Leaflet interactions. Switching themes preserves the viewport and overlays. If WebGL initialization or vector-map loading fails, the map falls back to OpenStreetMap raster tiles. Closing a map releases its renderer and theme observer.
+Markers, links, clustering and location selection remain Leaflet interactions. Switching themes preserves the viewport and overlays. With the default basemaps, WebGL initialization or vector-map loading failures fall back to OpenStreetMap raster tiles; configured styles never fall back to public tiles. Closing a map releases its renderer and theme observer.
 
-Maps require browser internet access; they are not offline maps. Attribution remains visible on desktop and mobile. Standard OSM tiles are best-effort and subject to the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/): preserve browser caching and Referer headers, and do not bulk-download or prefetch for offline use. No provider key is requested or sent by this UI; legacy backend configuration is left untouched.
+The default maps require internet access. With configured styles, browsers need
+access to both style endpoints and their referenced resources. Attribution
+remains visible on desktop and mobile. Standard OSM tiles are best-effort and
+subject to the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/):
+preserve browser caching and Referer headers, and do not bulk-download or
+prefetch for offline use. The UI does not generate provider credentials;
+configured URLs are used as supplied. Legacy backend configuration is left
+untouched.
 
 The MapLibre worker is bundled through Vite's `?worker&url` import. Deployment must include the complete generated asset directory, including the hashed worker, not just the main JavaScript chunk.
 

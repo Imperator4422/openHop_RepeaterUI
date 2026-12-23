@@ -699,6 +699,7 @@
   },
   "map": {
     "loading": "Fetching base station location…",
+    "basemapUnavailable": "Map unavailable. Check the map server and browser connection.",
     "noCoordinates": "No valid coordinates available",
     "configureLocation": "Configure base station location to view map",
     "nodeTypes": "Node Types",
